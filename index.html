@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SkillSpark</title>
+<meta name="claude:search" content="A demo learning website with short courses on cyber safety, websites, Python, networking and ethical hacking. Lessons have examples, tasks and quizzes. An owner view opens everything; all courses are free.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--bg:#f7f6f2;--fg:#1c1b22;--card:#fff;--line:#d9d6cc;--accent:#5b3fd1;--code:#eeecf7}
+@media (prefers-color-scheme:dark){:root{--bg:#141319;--fg:#eceaf4;--card:#1e1c26;--line:#383546;--accent:#a996ff;--code:#2a2736}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:16px}h1{color:var(--accent);margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0}
+button{font:inherit;padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+.wide{display:block;width:100%;text-align:left;margin:6px 0}
+pre{background:var(--code);padding:10px;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere}
+summary{cursor:pointer;font-weight:600}
+
+html{scroll-behavior:smooth}
+.hero{min-height:88vh;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.hero h1{font-size:clamp(2.4rem,10vw,4rem);line-height:1.15;background:linear-gradient(90deg,var(--accent),#e0569b,var(--accent));background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:200%}}
+.float{font-size:2.5rem;animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-14px)}}
+.card{transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-3px);box-shadow:0 8px 24px #0002}
+button{transition:transform .15s}button:active{transform:scale(.97)}
+.primary{background:var(--accent);border-color:var(--accent);color:var(--bg);font-weight:700}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}.reveal.in{opacity:1;transform:none}
+dialog{box-sizing:border-box;width:min(92vw,380px);border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--fg);padding:20px}
+dialog[open]{animation:pop .35s ease-out}dialog::backdrop{background:#0008}
+@keyframes pop{from{opacity:0;transform:scale(.85)}}
+dialog input{box-sizing:border-box;width:100%;font:inherit;padding:10px;margin:4px 0;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
+
+.blob{position:fixed;z-index:-1;width:260px;height:260px;border-radius:50%;filter:blur(70px);opacity:.25;animation:drift 12s ease-in-out infinite alternate;pointer-events:none}
+@keyframes drift{to{transform:translate(70px,90px) scale(1.3)}}
+#app>.card,#profile{animation:rise .5s ease-out both}
+#app>.card:nth-child(2){animation-delay:.08s}#app>.card:nth-child(3){animation-delay:.16s}#app>.card:nth-child(4){animation-delay:.24s}#app>.card:nth-child(5){animation-delay:.32s}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}}
+details[open]>:not(summary){animation:rise .35s ease-out}
+.avatar{font-size:3rem;display:inline-block;animation:float 3s ease-in-out infinite}
+.bar{height:12px;border-radius:9px;background:var(--code);overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),#e0569b);transition:width 1s ease}
+#profile input,#profile select{box-sizing:border-box;width:100%;font:inherit;padding:9px;margin:4px 0 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
+.bit{position:fixed;top:-20px;z-index:9;pointer-events:none;animation:fall 1.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){.blob,.bit{animation:none!important}.bit{display:none}}
+nav{position:sticky;top:0;z-index:5;display:flex;justify-content:center;flex-wrap:wrap;gap:4px;padding:8px;background:var(--bg);border-bottom:1px solid var(--line)}
+nav a{padding:6px 10px;border-radius:20px;text-decoration:none;color:var(--fg);transition:background .25s,color .25s}
+nav a[aria-current]{background:var(--accent);color:var(--bg)}
+.enter{animation:rise .45s ease-out}
+.hook{font-size:1.4rem;font-weight:700;min-height:2.4em}
+#join{padding:20px;margin-top:24px}
+#join input,#join select{box-sizing:border-box;width:100%;font:inherit;padding:10px;margin:4px 0 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
+#join input[type=checkbox]{width:auto}
+nav[hidden]{display:none}
+</style>
+</head>
+<body>
+<div class="blob" style="top:5%;left:-60px;background:#7c5cff" aria-hidden="true"></div><div class="blob" style="bottom:8%;right:-40px;background:#e0569b" aria-hidden="true"></div>
+<nav aria-label="Pages" hidden><a href="#home">🏠 Home</a><a href="#courses">📘 Courses</a><a href="#practice">🛠 Practice</a><a href="#how">🔍 Lab</a><a href="#me">👤 Profile</a></nav>
+<main>
+<div id="landing">
+<section class="hero">
+<div class="float" aria-hidden="true">🚀</div>
+<h1>SkillSpark</h1>
+<p class="hook">Can you spot a scam before it spots you? 🕵️</p>
+<p class="hook" id="rotate">Learn to code. 💻</p>
+<p>Easy words, from beginner to advanced.<br>Short lessons, quizzes and your own practice area.</p>
+<p><button class="primary" id="start">Start my journey</button></p>
+<small>Scroll down ↓</small>
+</section>
+<div class="card reveal"><b>📘 5 courses, 98 lessons</b><br>Cyber safety, websites, Python, networking and ethical hacking.</div>
+<div class="card reveal"><b>🛠 Learn by doing</b><br>Write code, take tests and see how data works.</div>
+<div class="card reveal"><b>🎉 Free launch</b><br>All courses are free during our launch.</div>
+<section id="join" class="card reveal">
+<h2 id="jtitle">Sign up and enter the learning lab</h2>
+<div id="back" hidden><button type="button" class="wide primary" id="cont"></button><button type="button" class="wide" id="other">Sign up as someone else</button></div>
+<div id="new">
+<input id="jn" maxlength="20" placeholder="Nickname" aria-label="Nickname">
+<input id="jc" maxlength="40" placeholder="Class or job (optional)" aria-label="Class or job">
+<select id="ja" aria-label="Avatar"><option>🚀</option><option>🦊</option><option>🐼</option><option>🦁</option><option>🤖</option><option>🌟</option></select>
+<label><input type="checkbox" id="jt"> I will use what I learn only for good, and accept the terms below.</label>
+<button type="button" class="wide primary" id="jgo">Sign up and start</button>
+</div>
+<p id="jwarn" role="alert"></p>
+<small>No password or email. Your profile stays only on this device.</small>
+</section>
+</div>
+<div id="site">
+<div id="profile" class="card"></div>
+<div class="card" id="streak" role="status"></div>
+<div class="card"><b>⚠️ Use it for good</b><br>Learn to protect, not to harm. Never access anyone's account, device or network without clear permission. It can be against the law.</div>
+<h2>Why learn here?</h2>
+<div id="app"></div>
+<div id="lab"></div>
+<p><button id="mode" hidden></button></p>
+<p><a id="doubt" hidden target="_blank" rel="noopener">🙋 Join the doubt class list</a></p>
+</div>
+<p><small>Children: ask a grown-up before buying or installing anything. Online money fraud in India: call 1930.</small></p>
+<details><summary>Terms of use (draft)</summary><p><small>Lessons are for learning and defence only. Never test or enter any system without permission. You are responsible for what you do. No certificate or job is promised. Your progress stays in your own browser; no account is needed.</small></p></details>
+</main>
+<dialog id="pay" aria-label="Demo payment">
+<h2 style="margin-top:0">Demo checkout</h2><p id="what"></p>
+<p><small>No money moves. Do not enter any bank or UPI details.</small></p>
+<button class="wide primary" id="ok">Pretend payment successful</button>
+<button class="wide" id="cancel">Cancel</button>
+</dialog>
+<script>
+const C=[["safety", "Cyber safety", 0, [["Secret passwords", "A password is the key to your house. Make it long, and use a different one for each app.", "Four unrelated words are long and easier to remember.", "Make up a new password style in your head. Do not tell anyone.", "Which habit is best?", ["Same password everywhere", "A different long password each time", "Your birthday"], 1], ["Trick messages", "Some messages lie to make you hurry or feel lucky.", "'You won a phone! Tap now!'", "Find two warning signs in that message.", "What should you do?", ["Show a trusted grown-up", "Tap fast", "Send your address"], 0], ["OTP and PIN", "An OTP or PIN is a secret. You never need a UPI PIN to receive money.", "A caller says: 'I am from the bank, tell me the OTP.'", "Practise saying: 'No, I will not share it.'", "Who can you tell your OTP?", ["A kind caller", "Nobody", "A game friend"], 1], ["Safe apps", "Get apps from the official store and ask a grown-up first.", "A torch app asking for your contacts is strange.", "With a grown-up, check one app's permissions.", "Before installing, a child should:", ["Ask a grown-up", "Use any link", "Just install"], 0], ["Two-step verification", "A second check protects you even if a password leaks. An authenticator app or passkey is stronger than an SMS code.", "Password (something you know) + phone app (something you have).", "With a grown-up, turn it on for one account and save the backup codes safely.", "Why use two steps?", ["A leaked password alone is not enough", "It makes the phone faster", "It removes the password"], 0], ["Reading a web address", "The real owner of a site is the part just before the first single slash.", "https://mybank.example.com is under example.com\nhttps://example.com.win-prize.test is under win-prize.test", "Look at 3 addresses and name the real owner of each.", "Who owns https://google.com.free-gift.test ?", ["google.com", "free-gift.test", "Nobody"], 1], ["Public Wi-Fi", "Free Wi-Fi may be run by anyone. HTTPS protects the contents, but it does not prove a site is honest.", "A network called 'Free_Airport_WiFi' can be fake.", "Turn off auto-join for open networks.", "The padlock means:", ["The site is surely honest", "The connection is encrypted", "Nothing can go wrong"], 1], ["Your digital footprint", "What you post can be copied and stays around.", "A school uniform photo can reveal where you study.", "With a grown-up, review who can see your posts.", "Safest to share publicly?", ["Home address", "A drawing you made", "Your school timing"], 1], ["How passwords are stored", "Good sites do not keep your password. They keep a salted hash: a scrambled fingerprint made by a slow method.", "password + random salt -> Argon2 or bcrypt -> stored hash", "Explain why a site should never email your old password.", "What does a salt do?", ["Makes equal passwords store differently", "Makes passwords shorter", "Shows passwords to staff"], 0], ["Encryption", "Encryption locks data with a key. Public key systems use one key to lock and another to unlock.", "Anyone can lock with your public key. Only your private key opens it.", "Act it out with an open padlock and its key.", "Which key stays secret?", ["Public key", "Private key", "Both are shared"], 1], ["Backups", "Keep 3 copies, on 2 kinds of storage, with 1 somewhere else. This helps against ransomware and broken phones.", "Phone + computer + cloud.", "Test that you can open one backed-up file.", "A backup is useful only if:", ["It can be restored", "It has a nice name", "It is on the same phone"], 0], ["When something goes wrong", "Act quickly: disconnect, change passwords from a safe device, tell the bank, save proof and report.", "In India call 1930 for money fraud.", "Write your family's emergency steps on paper.", "First after money fraud?", ["Wait a week", "Delete all messages", "Call the bank and 1930"], 2]]], ["web", "Make a website", 0, [["Your first page", "HTML tells the computer what to show. Tags are like boxes around words.", "\u003ch1>Hello!\u003c/h1>\n\u003cp>I like mangoes.\u003c/p>", "On a computer, type this in Notepad, save as mypage.html and double-click it.", "What does \u003ch1> make?", ["A sound", "A big heading", "A game"], 1], ["Colours", "CSS changes how things look.", "\u003ch1 style=\"color: green\">Hello!\u003c/h1>", "Change green to another colour, save and refresh.", "What does CSS change?", ["The look", "The battery", "The keyboard"], 0], ["Pictures", "The img tag shows a picture. The alt words describe it.", "\u003cimg src=\"cat.jpg\" alt=\"My cat\" width=\"200\">", "Put a photo named cat.jpg in the same folder as your page.", "What is alt for?", ["Making it louder", "Describing the picture", "Deleting it"], 1], ["Links", "The a tag takes you to another page.", "\u003ca href=\"page2.html\">Next page\u003c/a>", "Make page2.html and link to it.", "Which tag makes a link?", ["\u003cp>", "\u003ca>", "\u003ch1>"], 1], ["Page skeleton", "A full page has a head for settings and a body for what you see.", "\u003c!DOCTYPE html>\n\u003chtml lang=\"en\">\n\u003chead>\u003cmeta charset=\"utf-8\">\u003ctitle>Me\u003c/title>\u003c/head>\n\u003cbody>\u003ch1>Hi\u003c/h1>\u003c/body>\n\u003c/html>", "Wrap your page in this skeleton.", "Where does visible content go?", ["head", "body", "title"], 1], ["Lists and sections", "Tags that describe meaning help people and search engines.", "\u003cmain>\n  \u003ch2>My games\u003c/h2>\n  \u003cul>\u003cli>Chess\u003c/li>\u003cli>Carrom\u003c/li>\u003c/ul>\n\u003c/main>", "Make a list of 3 favourite things.", "Which makes a bullet list?", ["\u003cul>", "\u003cimg>", "\u003cbr>"], 0], ["The box model", "Every element is a box: content, padding, border and margin.", "\u003cstyle>\n.card { padding: 16px; border: 2px solid; margin: 12px; }\n\u003c/style>\n\u003cdiv class=\"card\">Hello\u003c/div>", "Change padding and margin and see the difference.", "Space inside the border is:", ["margin", "padding", "title"], 1], ["Flexbox", "Flexbox places items in a row or column.", "\u003cstyle>\n.row { display: flex; gap: 10px; flex-wrap: wrap; }\n\u003c/style>\n\u003cdiv class=\"row\">\u003cdiv>A\u003c/div>\u003cdiv>B\u003c/div>\u003c/div>", "Add a third item.", "What does gap do?", ["Adds space between items", "Deletes items", "Adds sound"], 0], ["Fit any screen", "A media query changes style on small screens.", "\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n\u003cstyle>\n@media (max-width: 600px) { .row { flex-direction: column; } }\n\u003c/style>", "Narrow your browser window and watch.", "A media query helps with:", ["Different screen sizes", "Passwords", "Printing money"], 0], ["JavaScript", "JavaScript makes a page react.", "\u003cbutton id=\"b\">Tap\u003c/button>\n\u003cscript>\nconst b = document.getElementById('b');\nb.addEventListener('click', () => b.textContent = 'Done!');\n\u003c/script>", "Count the taps and show the number.", "What runs on a click?", ["The event listener", "The title", "The image"], 0], ["Forms and safety", "Never trust what people type. Check it on the server, and show it as text, not as code.", "element.textContent = userName;  // safe\n// avoid innerHTML with user input", "Make a name box that greets the person using textContent.", "Safest way to show typed text?", ["innerHTML", "textContent", "Run it as code"], 1], ["Put it online", "A host stores your files and a domain is the address. A backend and database keep accounts and payments.", "Files -> host -> domain -> visitors", "With a grown-up, compare two free static hosts. Do not publish private details.", "Where should secret keys be kept?", ["In page code", "On the server", "In a photo"], 1]]], ["python", "Python", 0, [["Say hello", "Python is a language for giving the computer instructions.", "print(\"Hello!\")", "With a grown-up, open a Python editor and run this.", "What does print do?", ["Uses a paper printer", "Shows words on the screen", "Closes the app"], 1], ["Boxes called variables", "A variable is a named box that keeps something.", "name = \"Aru\"\nprint(\"Hi\", name)", "Put your own first name in the box.", "What is a variable?", ["A named box for a value", "A virus", "A mouse"], 0], ["Choices", "if lets the computer decide.", "age = 10\nif age >= 8:\n    print(\"You can play\")\nelse:\n    print(\"Wait a bit\")", "Change age to 5 and run it again.", "With age = 5, what shows?", ["You can play", "Wait a bit", "Nothing"], 1], ["Loops", "A loop repeats work for you.", "for i in range(3):\n    print(\"Clap\")", "Make it clap 5 times.", "How many claps does range(3) give?", ["2", "3", "4"], 1], ["Comments", "Lines starting with # are notes that Python skips.", "# say hi\nprint(\"Hi\")", "Add your own note.", "A comment is:", ["Skipped by Python", "Printed twice", "An error"], 0], ["Numbers", "Python can calculate.", "print(7 + 3 * 2)", "Work out your weekly pocket money.", "What prints?", ["12", "13", "20"], 1], ["Text joining", "Text is called a string. + joins strings.", "print(\"Ri\" + \"se\")", "Join your first and last initials.", "What prints?", ["Ri se", "Error", "SkillSpark"], 2], ["f-strings", "f-strings put values inside text.", "age = 12\nprint(f\"I am {age}\")", "Add a name too.", "The {age} shows:", ["The value", "The letters age", "Nothing"], 0], ["Text methods", "Strings have handy actions.", "w = \"python\"\nprint(w.upper(), len(w))", "Try .title().", "len(\"python\") is:", ["7", "6", "5"], 1], ["Number types", "int is whole, float has a decimal point.", "print(type(5), type(5.0))", "Check type(\"5\").", "5.0 is a:", ["int", "str", "float"], 2], ["Converting", "Change one type into another.", "n = int(\"4\")\nprint(n + 1)", "Convert \"10\" and double it.", "int(\"4\") + 1 is:", ["5", "41", "Error"], 0], ["Comparing", "Comparisons give True or False.", "print(5 > 3, 5 == 6)", "Compare two ages.", "== means:", ["Not equal", "Is equal to", "Set a value"], 1], ["and, or, not", "Combine conditions.", "age = 11\nprint(age > 8 and age \u003c 13)", "Try or.", "True and False is:", ["True", "Error", "False"], 2], ["elif", "elif checks another choice.", "m = 75\nif m >= 90:\n    print(\"A\")\nelif m >= 60:\n    print(\"B\")\nelse:\n    print(\"C\")", "Change m to 95.", "m = 75 prints:", ["B", "A", "C"], 0], ["while loops", "Repeat while a condition is true.", "n = 3\nwhile n > 0:\n    print(n)\n    n -= 1\nprint(\"Go!\")", "Start from 5.", "Forgetting n -= 1 causes:", ["No output", "An endless loop", "A faster loop"], 1], ["break and continue", "break stops a loop, continue skips one turn.", "for i in range(6):\n    if i == 2:\n        continue\n    if i == 4:\n        break\n    print(i)", "Guess the output first.", "break does:", ["Restarts it", "Skips one turn", "Ends the loop"], 2], ["Slicing", "Take a part of text or a list.", "w = \"rainbow\"\nprint(w[0:4], w[-1])", "Print \"bow\".", "w[0:4] is:", ["rain", "rainb", "ain"], 0], ["Lists", "A list keeps many values in order. Counting starts at 0.", "fruits = [\"mango\", \"apple\"]\nfruits.append(\"banana\")\nprint(fruits[0], len(fruits))", "Make a list of 3 friends' nicknames.", "fruits[0] is:", ["mango", "apple", "banana"], 0], ["Functions", "A function is a recipe you can reuse.", "def double(n):\n    return n * 2\n\nprint(double(4))", "Write a function that triples a number.", "What prints?", ["4", "8", "44"], 1], ["Dictionaries", "A dictionary links a key to a value.", "marks = {\"maths\": 90, \"art\": 85}\nfor subject, score in marks.items():\n    print(subject, score)", "Add one more subject.", "marks[\"art\"] gives:", ["art", "85", "90"], 1], ["Input and errors", "try and except handle mistakes without crashing.", "try:\n    age = int(input(\"Age? \"))\n    print(age + 1)\nexcept ValueError:\n    print(\"Please type a number\")", "Type a word and see what happens.", "except runs when:", ["An error happens", "Always first", "Never"], 0], ["Tuples", "A tuple is a list you do not change.", "point = (2, 5)\nx, y = point\nprint(x + y)", "Make a tuple of 3 colours.", "A tuple is:", ["Not changeable", "Always empty", "A loop"], 0], ["Sets", "A set keeps only unique values.", "s = {1, 2, 2, 3}\nprint(len(s))", "Find unique letters in your name.", "What prints?", ["2", "3", "4"], 1], ["Sorting", "sorted gives a new ordered list.", "a = [3, 1, 2]\nprint(sorted(a), a)", "Sort in reverse.", "sorted changes the old list?", ["Yes", "It deletes it", "No"], 2], ["List comprehensions", "Build a list in one line.", "sq = [n * n for n in range(5)]\nprint(sq)", "Keep only even squares.", "The first value is:", ["0", "1", "5"], 0], ["enumerate", "Get the position and value together.", "for i, f in enumerate([\"a\", \"b\"], 1):\n    print(i, f)", "Number your hobbies.", "Here counting starts at:", ["2", "1", "0"], 1], ["zip", "Walk through two lists together.", "for n, m in zip([\"A\", \"B\"], [90, 80]):\n    print(n, m)", "Pair days and subjects.", "zip pairs items by:", ["Size", "Colour", "Position"], 2], ["Default values", "A function input can have a default.", "def greet(name=\"friend\"):\n    print(\"Hi\", name)\ngreet()\ngreet(\"Aru\")", "Add a default greeting word.", "greet() prints:", ["Hi friend", "Hi name", "Error"], 0], ["Scope", "Variables made inside a function stay inside.", "x = 1\ndef f():\n    x = 2\n    return x\nprint(f(), x)", "Explain the output.", "What prints?", ["1 1", "2 1", "2 2"], 1], ["Modules", "import brings in ready tools.", "import math\nprint(math.sqrt(16))", "Print math.pi.", "sqrt(16) is:", ["8", "256", "4.0"], 2], ["random", "Pick things by chance.", "import random\nprint(random.choice([\"heads\", \"tails\"]))", "Make a dice roll.", "choice picks:", ["One item", "All items", "No item"], 0], ["Counting with dicts", "get gives a default for missing keys.", "c = {}\nfor ch in \"banana\":\n    c[ch] = c.get(ch, 0) + 1\nprint(c)", "Count your own name.", "How many a in banana?", ["6", "3", "2"], 1], ["Nested data", "Lists can hold dictionaries.", "people = [{\"n\": \"A\", \"age\": 9}, {\"n\": \"B\", \"age\": 12}]\nfor p in people:\n    print(p[\"n\"], p[\"age\"])", "Add a third person.", "people[1][\"n\"] is:", ["A", "12", "B"], 2], ["Debugging", "Print values to find mistakes. Read the last error line first.", "total = 0\nfor n in [1, 2, 3]:\n    total += n\n    print(\"now\", total)", "Break the code and read the error.", "A traceback's last line shows:", ["The error type and message", "Your password", "The file size"], 0], ["Files", "Programs can save data. 'with' closes the file for you.", "with open(\"note.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\"Hello\")\nwith open(\"note.txt\", encoding=\"utf-8\") as f:\n    print(f.read())", "Save a shopping list. 'w' replaces old content, so use a new file name.", "Mode 'w' will:", ["Only read", "Replace the content", "Delete Python"], 1], ["Classes", "A class is a plan for making objects with data and actions.", "class Dog:\n    def __init__(self, name):\n        self.name = name\n    def bark(self):\n        print(self.name, \"says woof\")\n\nDog(\"Momo\").bark()", "Add an eat method.", "A class is:", ["A plan for objects", "A loop", "A file"], 0], ["Test your code", "assert checks that code does what you expect.", "def is_even(n):\n    return n % 2 == 0\n\nassert is_even(4)\nassert not is_even(7)\nprint(\"All good\")", "Add a test for 0.", "% gives:", ["The remainder", "A percentage", "The total"], 0], ["Final project", "Plan small: features, data, functions, tests. Build a to-do list.", "tasks = []\n\ndef add(task):\n    tasks.append({\"name\": task, \"done\": False})\n\nadd(\"Study\")\nprint(tasks)", "Add 'mark done' and save the list to a file.", "Best way to build?", ["All at once", "One small tested part at a time", "Without a plan"], 1], ["Recursion", "A function can call itself, with a stopping point.", "def fact(n):\n    if n \u003c= 1:\n        return 1\n    return n * fact(n - 1)\nprint(fact(5))", "Trace fact(3) on paper.", "Recursion needs:", ["A base case", "Two files", "A loop"], 0], ["lambda", "A tiny one-line function, often used for sorting.", "w = [\"ccc\", \"a\", \"bb\"]\nprint(sorted(w, key=lambda s: len(s)))", "Sort by last letter.", "The first item is:", ["bb", "a", "ccc"], 1], ["map and filter", "Transform or select items.", "n = [1, 2, 3, 4]\nprint(list(filter(lambda x: x % 2 == 0, n)))\nprint(list(map(lambda x: x * 10, n)))", "Do the same with comprehensions.", "filter keeps items where:", ["The test is false", "Always", "The test is true"], 2], ["Generators", "yield gives values one at a time.", "def count(n):\n    for i in range(n):\n        yield i\nprint(list(count(3)))", "Make an even number generator.", "yield:", ["Gives a value and pauses", "Ends Python", "Deletes data"], 0], ["Inheritance", "A class can build on another.", "class Animal:\n    def eat(self):\n        print(\"eating\")\nclass Cat(Animal):\n    pass\nCat().eat()", "Add a meow method.", "Cat gets eat from:", ["Nowhere", "Animal", "print"], 1], ["Binary search", "Halve a sorted list each step.", "def find(a, t):\n    lo, hi = 0, len(a) - 1\n    while lo \u003c= hi:\n        mid = (lo + hi) // 2\n        if a[mid] == t:\n            return mid\n        if a[mid] \u003c t:\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return -1\nprint(find([1, 3, 5, 7, 9], 7))", "Search for a missing number.", "It needs the list to be:", ["Random", "Empty", "Sorted"], 2], ["Stacks and queues", "A stack is last in, first out. A queue is first in, first out.", "stack = [1, 2, 3]\nprint(stack.pop())\nqueue = [1, 2, 3]\nprint(queue.pop(0))", "Model an undo button.", "A stack removes:", ["The newest item", "The oldest item", "A random item"], 0], ["Speed of code", "Fewer steps matter when data is big.", "n = 100\nprint(sum(range(1, n + 1)), n * (n + 1) // 2)", "Count the steps in each way.", "Which takes fewer steps for huge n?", ["Both equal", "The formula", "The loop"], 1], ["JSON", "JSON is a text format for data.", "import json\nt = json.dumps({\"name\": \"Aru\"})\nprint(json.loads(t)[\"name\"])", "Save a list as JSON.", "loads turns:", ["Data into a photo", "Files into folders", "Text into data"], 2], ["Password check", "Practise defence: check length and variety.", "def strong(p):\n    return len(p) >= 12 and any(c.isdigit() for c in p)\nprint(strong(\"mango-river-cloud-7\"))", "Also reject common passwords.", "strong(\"abc1\") is:", ["False", "True", "Error"], 0], ["Hashing", "A hash is a one-way fingerprint. Real password storage needs a slow salted method.", "import hashlib\nprint(hashlib.sha256(b\"hi\").hexdigest()[:12])", "Hash two near-identical words.", "A tiny change gives:", ["No hash", "A very different hash", "The same hash"], 1], ["Clean code", "Clear names and small functions make code easy to fix.", "def area(width, height):\n    return width * height\nprint(area(3, 4))", "Rename unclear variables in old code.", "A good name is:", ["One random letter", "Very long always", "Descriptive"], 2]]], ["net", "Networking", 0, [["What is a network?", "A network is devices connected so they can share things.", "A phone and TV on the same Wi-Fi.", "Count the devices on your home Wi-Fi with a grown-up.", "A network is:", ["Connected devices", "A fishing tool only", "One lonely computer"], 0], ["Router", "A router passes messages between your devices and the internet.", "It is like a post office for your home.", "Find the router at home. Do not press its buttons.", "What does a router do?", ["Cooks", "Passes messages along", "Charges phones"], 1], ["IP address", "An IP address tells the network where to send data.", "It can look like 192.168.1.5", "Draw your home network with made-up addresses.", "An IP address is like:", ["A delivery address", "A password", "A colour"], 0], ["Websites and servers", "A server is a computer that sends you web pages.", "You ask for a page, the server sends it back.", "Act it out: one person asks, one serves.", "What does a server do?", ["Sends what you ask for", "Sleeps", "Draws by hand"], 0], ["Packets", "Data is cut into small packets that travel and are put back together.", "Like sending a puzzle in many envelopes.", "Number some paper pieces, mix them and rebuild.", "Why number packets?", ["To put them in order", "To colour them", "To delete them"], 0], ["DNS", "DNS turns a name into an IP address.", "example.com -> an IP address", "With a grown-up, run: nslookup example.com", "DNS is like:", ["A phone contact list", "A lock", "A battery"], 0], ["TCP and UDP", "TCP checks that data arrives in order. UDP is lighter and does not promise delivery.", "File download: TCP. Live voice call: often UDP.", "Sort 4 activities into these two groups.", "Which resends lost data?", ["TCP", "UDP", "Neither"], 0], ["DHCP", "DHCP gives a device its network settings automatically.", "Join Wi-Fi -> receive an IP address.", "Find your device's IP address in Wi-Fi settings.", "DHCP gives:", ["Network settings", "Electricity", "Photos"], 0], ["Subnets", "A mask shows which part of an address is the network.", "192.168.1.0/24: first 24 bits are the network. 256 addresses, usually 254 for devices.", "Are 192.168.1.5 and 192.168.2.5 in the same /24?", "Usable hosts in a usual /24:", ["24", "254", "1000"], 1], ["Ports and NAT", "A port picks the service. NAT lets many home devices share one public IP.", "HTTPS usually uses port 443.", "Name what port 443 is for.", "Port 443 is commonly:", ["HTTPS", "Printing only", "Charging"], 0], ["Firewalls", "A firewall allows or blocks traffic by rules. Allow only what is needed.", "Default: block incoming. Allow: only needed services.", "Check that the firewall on your computer is on.", "A good rule is:", ["Allow everything", "Allow only what is needed", "Turn it off"], 1], ["Troubleshooting", "Check one layer at a time: cable or Wi-Fi, IP address, router, DNS, website.", "ping 192.168.1.1  (use your own router's address)\nnslookup example.com", "Write a checklist for 'no internet'.", "IP works but names fail. Suspect:", ["DNS", "The screen", "The mouse"], 0]]], ["hack", "Ethical hacking", 0, [["Good hackers", "Ethical hackers find weak spots so they can be fixed, and only with permission.", "A school asks an expert to test its system.", "Say the golden rule: no permission, no testing.", "When may you test a system?", ["Any time", "Only with clear permission", "If nobody is looking"], 1], ["Weak locks", "Short and common passwords are easy to guess.", "'123456' is one of the first guesses anyone tries.", "Explain to a family member why long passwords help.", "Which is weakest?", ["123456", "A long unusual phrase", "A long random mix"], 0], ["Fixing holes", "Updates often repair weak spots.", "An app update can close a door a thief could use.", "With a grown-up, check for updates on one device.", "Why update?", ["To fix weak spots", "To lose photos", "For no reason"], 0], ["Report, do not poke", "If you notice a problem, stop and tell the owner or a trusted adult.", "You see another student's account left open.", "Practise what you would say to a teacher.", "You find an open account. You:", ["Look through it", "Log it out or tell a teacher, without reading", "Change the password"], 1], ["Scope and permission", "Written permission says what may be tested, when, and what is off limits.", "Allowed: the practice site. Not allowed: anything else.", "Write a pretend permission note for your own lab.", "Outside the scope you:", ["Test carefully", "Stop", "Test at night"], 1], ["The CIA triad", "Security protects secrecy (confidentiality), correctness (integrity) and access (availability).", "Changed exam marks break integrity.", "Give one example for each.", "A site that is down harms:", ["Availability", "Confidentiality only", "Nothing"], 0], ["Safe practice lab", "Learn only on your own machines or training sites made for it.", "A virtual machine with no connection to other people's systems.", "With a grown-up, read about virtual machines.", "Where may you practise?", ["A neighbour's Wi-Fi", "Your own lab", "Your school server"], 1], ["Least privilege", "Give each person or app only the access it needs.", "A guest account cannot install software.", "List who has admin rights on your home computer.", "Least privilege means:", ["Everyone is admin", "Only the access needed", "No one can work"], 1], ["SQL injection defence", "It happens when typed text gets treated as a database command. Keep data and commands apart.", "cursor.execute(\"SELECT * FROM users WHERE name = ?\", (name,))", "Explain why gluing text into a query is risky.", "The main fix is:", ["Parameterised queries", "A bigger font", "Hiding the search box"], 0], ["Cross-site scripting defence", "It happens when a site shows someone's text as code. Show it as text.", "box.textContent = comment;", "Find where your own practice page shows typed text.", "Safer choice:", ["innerHTML", "textContent", "eval"], 1], ["Logs and alerts", "Logs record events so problems can be noticed and understood. Do not log passwords.", "Many failed logins in a minute -> alert and slow down.", "Invent 3 events worth logging.", "Never write into logs:", ["Passwords", "Time", "Event name"], 0], ["Writing a report", "A good report says what was found, the risk, safe proof and how to fix it. Share it privately with the owner.", "Title, impact, steps seen, suggested fix.", "Write a report for a pretend weak password rule.", "Send the report to:", ["Social media", "The owner, privately", "Strangers"], 1]]]];
+let owner=false,done={},bought={},user=null;try{bought=JSON.parse(localStorage.getItem('sg-bought'))||{};user=localStorage.getItem('sg-user')}catch(e){}
+const WHY={safety:'Protect yourself and your family from online tricks.',web:'Build pages you can show to friends and future employers.',python:'Start coding and automate small boring tasks.',net:'Understand how the internet really reaches you.',hack:'Learn how to defend systems, with permission and responsibility.'};
+try{done=JSON.parse(localStorage.getItem('sg'))||{}}catch(e){}
+const app=document.getElementById('app'),mode=document.getElementById('mode');
+const el=(t,s,c)=>{const e=document.createElement(t);if(s!=null)e.textContent=s;if(c)e.className=c;return e};
+const btn=(s,f,c)=>{const b=el('button',s,c);b.onclick=f;return b};
+const T={"safety": [["A friend's account asks you for money urgently. You:", ["Call the friend to check", "Send it now", "Share your OTP"], 0], ["Which is a passkey's strength?", ["It resists fake login pages", "You tell it to callers", "It is always 1234"], 0], ["A QR code from a stranger says 'scan to receive money'.", ["Scan and enter PIN", "Do not pay or enter a PIN", "Forward it"], 1], ["A pop-up says your phone has a virus and to call a number.", ["Call it", "Close it and do not call", "Install their app"], 1], ["A stranger asks you to install a screen sharing app.", ["Refuse", "Install it", "Give the code"], 0]], "web": [["HTML mainly gives a page its:", ["Structure", "Electricity", "Domain"], 0], ["Which changes text colour?", ["color", "alt", "href"], 0], ["href is used with:", ["Links", "Paragraphs only", "Titles"], 0], ["flex-wrap: wrap lets items:", ["Move to a new line", "Disappear", "Play music"], 0], ["Secret keys in page code are:", ["Visible to visitors", "Hidden forever", "Encrypted automatically"], 0]], "python": [["len([4, 5, 6]) is:", ["3", "6", "15"], 0], ["Which starts a function?", ["def", "for", "try"], 0], ["7 % 3 is:", ["1", "2", "4"], 0], ["range(2) gives:", ["0, 1", "1, 2", "0, 1, 2"], 0], ["\"2\" + \"2\" gives:", ["\"22\"", "4", "An error"], 0]], "net": [["Which turns names into IP addresses?", ["DNS", "DHCP", "NAT"], 0], ["A device gets its address automatically using:", ["DHCP", "DNS", "HTML"], 0], ["A router connects:", ["Different networks", "A keyboard to paper", "Two passwords"], 0], ["HTTPS adds:", ["Encryption", "Free data", "A bigger screen"], 0], ["A firewall:", ["Filters traffic by rules", "Cools the device", "Stores photos"], 0]], "hack": [["The first thing needed before a test:", ["Written permission", "A fast laptop", "A nickname"], 0], ["Integrity means data is:", ["Correct and unaltered", "Public", "Large"], 0], ["You find a real flaw on a site you use. You:", ["Report it privately and stop", "Explore further", "Post it online"], 0], ["Which slows password guessing?", ["Limiting attempts", "Short passwords", "Hiding the logo"], 0], ["A practice lab should be:", ["Your own, separated", "A friend's phone", "A bank site"], 0]]};
+function quiz(id){
+ const d=el('details',null,'card'),r=el('p');r.setAttribute('role','status');
+ d.append(el('summary','📝 Course test (5 questions)'));
+ const got=[];
+ T[id].forEach(([q,opts,a],n)=>{
+  d.append(el('p',(n+1)+'. '+q));
+  const k=(n+id.length)%opts.length,bs=[];
+  opts.map((o,j)=>j).forEach(x=>{const j=(x+k)%opts.length;const b=btn(opts[j],()=>{
+   got[n]=j===a;bs.forEach(y=>y.disabled=true);b.textContent+=j===a?' ✓':' ✗ (answer: '+opts[a]+')';
+   const c=got.filter(v=>v!==undefined).length;if(c===T[id].length)r.textContent='Score: '+got.filter(Boolean).length+' / '+c;
+  },'wide');bs.push(b);d.append(b)});
+ });
+ d.append(r,btn('Try again',()=>{const f=quiz(id);f.open=true;d.replaceWith(f)}));return d;
+}
+const day=o=>{const d=new Date();d.setDate(d.getDate()-o);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+let st={n:0,last:''};try{st=JSON.parse(localStorage.getItem('sg-streak'))||st}catch(e){}
+function showStreak(){const e=document.getElementById('streak'),n=st.last===day(0)||st.last===day(1)?st.n:0;
+ e.textContent='🔥 '+n+' day streak'+(st.last===day(0)?'. Done for today!':'. Answer one quiz correctly today to keep it going.')}
+function hit(){setTimeout(()=>{party();profile()});if(st.last!==day(0)){st={n:st.last===day(1)?st.n+1:1,last:day(0)};try{localStorage.setItem('sg-streak',JSON.stringify(st))}catch(e){}}showStreak()}
+const P={safety:[['Family safety check','List your key accounts','Turn on two-step verification with a grown-up','Write an emergency plan'],['Scam poster','Collect 3 warning signs','Design a one-page poster','Explain it to someone']],
+web:[['My profile page','Add a heading and photo','Style it with CSS','Make it fit a phone'],['Quiz game','Write 3 questions','Check answers with JavaScript','Show the score']],
+python:[['Number guessing game','Pick a random number','Compare a list of guesses','Count the tries'],['To-do list','Add tasks','Mark them done','Save them as JSON'],['Marks report','Store marks in a dictionary','Find average and top subject','Print a neat report']],
+net:[['Home network map','List devices','Draw router and links','Label example addresses'],['No-internet guide','Write checks in order','Test it at home with a grown-up','Improve it']],
+hack:[['Secure my own setup','Check updates','Review admin accounts','Test your backup'],['Practice report','Use a made-up site','Describe risk and fix','Read it to a mentor']]};
+function projects(id){const w=el('div');w.append(el('h3','🧩 Build projects'));
+ P[id].forEach(([name,...steps],n)=>{const d=el('details',null,'card');d.append(el('summary',name));
+  steps.forEach((t,j)=>{const k='p-'+id+n+j,l=el('label'),c=el('input');c.type='checkbox';c.checked=!!done[k];c.onchange=()=>{done[k]=c.checked?1:0;try{localStorage.setItem('sg',JSON.stringify(done))}catch(e){}if(c.checked)hit()};l.style.display='block';l.append(c,' '+t);d.append(l)});w.append(d)});return w}
+function render(){showStreak();
+ mode.textContent=owner?'Owner preview is ON. Tap for student view':'Owner preview: open all courses';
+ app.textContent='';
+ const c=C.find(c=>'#'+c[0]===location.hash);
+ if(!c){
+  for(const [id,name,price,ls] of C){
+   const d=el('div',null,'card');
+   d.append(el('b',name+' · '+(!price?'Free':bought[id]?'Bought ✓':'₹'+price)),el('p',WHY[id]),el('div','Beginner to advanced · '+ls.length+' lessons · '+ls.filter((l,i)=>done[id+i]).length+' done'),btn(!price||owner||bought[id]?'Open course':'🔒 View and buy',()=>location.hash=id));
+   app.append(d);
+  }
+  return;
+ }
+ const [id,name,price,ls]=c,locked=price&&!owner&&!bought[id];
+ app.append(btn('← All courses',()=>location.hash='courses'),el('h2',name));
+ if(locked)app.append(el('p',WHY[id]),btn('Buy this course · ₹99 (demo)',()=>buy([id],name+' for ₹99'),'wide primary'),btn('All 4 courses · ₹299 (demo)',()=>buy(C.filter(c=>c[2]).map(c=>c[0]),'All 4 courses for ₹299'),'wide'));
+ ls.forEach(([t,idea,ex,task,q,opts,a],i)=>{
+  const li={"safety": [0, 4, 8], "web": [0, 4, 8], "python": [0, 17, 34], "net": [0, 4, 8], "hack": [0, 4, 8]}[id].indexOf(i);if(li>=0)app.append(el('h3',['Beginner','Intermediate','Advanced'][li]));
+  if(locked){app.append(el('div','🔒 '+(i+1)+'. '+t,'card'));return}
+  const d=el('details',null,'card'),s=el('summary',(i+1)+'. '+t+(done[id+i]?' ✓':'')),r=el('p');r.setAttribute('role','status');
+  d.append(s,el('p',idea),el('b','Example'),el('pre',ex),el('b','Try it'),el('p',task),el('b',q));
+  opts.forEach((o,j)=>d.append(btn(o,()=>{
+   if(j!==a){r.textContent='Not quite. Try again.';return}
+   r.textContent='Correct! 🎉';hit();
+   if(!done[id+i]){done[id+i]=1;s.textContent+=' ✓';try{localStorage.setItem('sg',JSON.stringify(done))}catch(e){}}
+  },'wide')));
+  d.append(r);app.append(d);
+ });
+ if(!locked){const n=ls.filter((l,i)=>done[id+i]).length;
+  app.append(projects(id),quiz(id),el('div',n===ls.length?'🏆 You completed '+name+'!':'Finished '+n+' of '+ls.length+' lessons. Finish all for your trophy.','card'))}
+}
+
+// practice area
+const box=document.getElementById('lab');
+const starter={
+ web:'<h1>My page</h1>\n<button onclick="this.textContent=\'You did it!\'">Tap me</button>\n<style>h1{color:purple}</style>',
+ python:'name = "Aru"\nfor i in range(3):\n    print("Hello", name, i + 1)'};
+const tasks={web:['Add your favourite food as a list.','Change the button colour.','Show a second message on a second button.'],python:['Print the 2 times table.','Make a list of 3 games and print each one.','Write a function that adds two numbers.']};
+box.append(el('h2','🛠 Practice area: do it yourself'));
+const script=src=>new Promise((ok,no)=>{const t=el('script');t.src=src;t.onload=ok;t.onerror=no;document.head.append(t)});
+for(const kind of ['web','python']){
+ const d=el('details',null,'card');d.append(el('summary',kind==='web'?'Make a web page':'Run Python'));
+ const ul=el('ul');tasks[kind].forEach(t=>ul.append(el('li',t)));
+ const ta=el('textarea');ta.rows=9;ta.spellcheck=false;ta.setAttribute('aria-label',kind+' code');ta.autocapitalize='off';
+ ta.style.cssText='box-sizing:border-box;width:100%;font:14px monospace;background:var(--code);color:var(--fg);padding:8px';
+ let saved=null;try{saved=localStorage.getItem('sg-'+kind)}catch(e){}
+ ta.value=saved??starter[kind];
+ ta.oninput=()=>{try{localStorage.setItem('sg-'+kind,ta.value)}catch(e){}};
+ let out,run;
+ if(kind==='web'){
+  out=el('iframe');out.setAttribute('sandbox','allow-scripts');out.title='Your page';
+  out.style.cssText='width:100%;height:220px;background:#fff;border:1px solid var(--line)';
+  run=()=>out.srcdoc=ta.value;
+ }else{
+  out=el('pre','Output shows here.');
+  run=async()=>{
+   out.textContent='Running…';
+   try{
+    if(!window.Sk){const u='https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/';await script(u+'skulpt.min.js');await script(u+'skulpt-stdlib.js')}
+   }catch(e){out.textContent='Python could not load. Check your internet and try again.';return}
+   let text='';
+   Sk.configure({__future__:Sk.python3,execLimit:3000,output:t=>text+=t,
+    read:f=>{if(Sk.builtinFiles.files[f]===undefined)throw 'File not found: '+f;return Sk.builtinFiles.files[f]},
+    inputfun:()=>{throw new Error('input() does not work here. Use a variable instead.')},inputfunTakesPrompt:true});
+   try{await Sk.misceval.asyncToPromise(()=>Sk.importMainWithBody('<stdin>',false,ta.value,true));out.textContent=text||'(no output)'}
+   catch(e){out.textContent=text+String(e)}
+  };
+ }
+ d.append(el('b','Challenges'),ul,ta,btn('▶ Run',run),btn('Reset',()=>{ta.value=starter[kind];ta.oninput()}),out);
+ box.append(d);
+}
+// see how it works (all pretend, nothing leaves the page)
+box.append(el('h2','🔍 See how it works'),el('p','Pretend demos only. Never type a real password or private detail.'));
+const card=title=>{const d=el('details',null,'card');d.append(el('summary',title));box.append(d);return d};
+const field=(d,label,val,type)=>{const l=el('label',label),i=el('input');i.value=val;i.type=type||'text';i.style.cssText='display:block;box-sizing:border-box;width:100%;font:inherit;padding:8px;background:var(--code);color:var(--fg)';l.append(i);d.append(l);return i};
+const output=d=>{const p=el('pre');p.style.overflowWrap='anywhere';d.append(p);return p};
+{
+ const d=card('1. How a computer converts your words'),i=field(d,'Type a word','mango'),o=output(d);let n=0;
+ const go=async()=>{const v=i.value,me=++n,bytes=[...new TextEncoder().encode(v)];
+  const caesar=v.replace(/[a-z]/gi,c=>{const b=c<='Z'?65:97;return String.fromCharCode((c.charCodeAt(0)-b+3)%26+b)});
+  let hash='not available here';try{hash=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)))].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){}
+  if(me!==n)return;
+  o.textContent='Numbers: '+bytes.join(' ')+'\n\nBinary: '+bytes.map(x=>x.toString(2).padStart(8,'0')).join(' ')+'\n\nBase64 (a format, NOT a lock): '+btoa(String.fromCharCode(...bytes))+'\n\nToy cipher, shift by 3 (easy to break): '+caesar+'\n\nSHA-256 hash (one-way fingerprint): '+hash};
+ i.oninput=go;go();
+}
+{
+ const d=card('2. Why short passwords fall'),i=field(d,'Make up a pretend password','cat12'),o=output(d);
+ const go=()=>{const v=i.value;let set=0;if(/[a-z]/.test(v))set+=26;if(/[A-Z]/.test(v))set+=26;if(/\d/.test(v))set+=10;if(/[^a-zA-Z0-9]/.test(v))set+=33;
+  const s=Math.pow(set,v.length)/1e10;
+  const t=!v?'-':/^(123456|password|qwerty|111111|abc123)/i.test(v)?'almost instantly (it is on common lists)':s<1?'under a second':s<3600?'minutes':s<86400*365?'hours to months':'more than a year';
+  o.textContent='Length: '+v.length+'\nTrying every combination at a pretend 10 billion per second: '+t+'\n\nReal words and patterns are guessed much faster than this. Use long, different passwords and two-step verification.'};
+ i.oninput=go;go();
+}
+const steps=(title,list)=>{const d=card(title),o=output(d);let k=0;const show=()=>o.textContent=list.slice(0,k+1).map((s,j)=>(j+1)+'. '+s).join('\n\n');
+ d.append(btn('Next step ▶',()=>{if(k<list.length-1){k++;show()}}),btn('Start again',()=>{k=0;show()}));show()};
+steps('3. Journey of your data',['You type a website name and press Enter.','DNS finds the IP address for that name.','Your device connects to the server.','HTTPS sets up encryption and checks the site certificate.','Your request is cut into packets and sent through routers.','The server replies and your browser draws the page.','The site may save data such as your account details. Share only what is needed.']);
+steps('4. How a phishing trick works, and how to stop it',['A message pretends to be your bank and says "urgent".','It links to a look-alike page.','If someone types details there, the trickster receives them.','STOP IT: do not tap. Open the real app yourself.','Already typed something? Change the password, call the bank, and report it (1930 for money fraud).']);
+steps('5. How password guessing works, and how to stop it',['A website is careless and lets anyone try again and again.','A program tries common passwords one after another.','A weak password is matched and the account is taken.','STOP IT as a user: long unique password and two-step verification.','STOP IT as a builder: limit attempts, alert the owner, store salted slow hashes.']);
+steps('6. How leaked passwords spread, and how to stop it',['One website leaks its list of emails and passwords.','Criminals try the same pairs on other websites.','People who reused a password lose more accounts.','STOP IT: use a different password everywhere and change any reused one now.']);
+{
+ const d=card('📖 Word book');
+ for(const [w,m] of [['Data','Information a computer stores or sends'],['Server','A computer that answers requests'],['IP address','Where to send data'],['Encryption','Locking data with a key'],['Hash','A one-way fingerprint of data'],['Malware','Harmful software'],['Phishing','Fake messages that steal details'],['Ransomware','Malware that locks files and demands money'],['Firewall','A rule-based traffic filter'],['VPN','An encrypted tunnel to another network; it does not make you invisible'],['Bug','A mistake in a program'],['Patch','An update that fixes a problem'],['Cookie','A small note a site keeps in your browser'],['Cloud','Other computers you use over the internet'],['API','A way for programs to talk to each other'],['Database','An organised store of data']])d.append(el('p',w+': '+m+'.'));
+}
+mode.onclick=()=>{owner=!owner;render()};
+const $=i=>document.getElementById(i),pay=$('pay');
+const keep=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
+let pending=[],shown=false;
+function buy(ids,label){pending=ids;$('what').textContent=label;pay.showModal()}
+$('ok').onclick=()=>{pending.forEach(i=>bought[i]=1);keep('sg-bought',JSON.stringify(bought));pay.close();render()};
+$('cancel').onclick=()=>pay.close();
+$('start').onclick=()=>$('join').scrollIntoView({behavior:'smooth'});
+if('IntersectionObserver' in window){
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}));
+ document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
+}else document.querySelectorAll('.reveal').forEach(e=>e.classList.add('in'));
+// profile (saved only in this browser)
+let me=null,editing=false;try{me=JSON.parse(localStorage.getItem('sg-me'));if(me&&me.name)me={n:me.name,a:me.face,g:me.goal||'Learning something new',c:me.grade||''}}catch(e){}
+function profile(){
+ const p=$('profile');p.textContent='';
+ const total=C.reduce((n,c)=>n+c[3].length,0),got=C.reduce((n,c)=>n+c[3].filter((l,i)=>done[c[0]+i]).length,0);
+ if(!me||editing){
+  p.append(el('h3',me?'Edit your profile':'👋 Create your profile'),el('small','Saved only on this device. Use a nickname; no phone, address or password needed.'));
+  const f=el('form'),n=el('input'),a=el('select'),g=el('select');
+  n.placeholder='Nickname';n.required=true;n.maxLength=20;n.value=me?me.n:'';n.setAttribute('aria-label','Nickname');
+  a.setAttribute('aria-label','Avatar');for(const x of ['🚀','🦊','🐼','🦁','🤖','🌟'])a.append(el('option',x));
+  g.setAttribute('aria-label','What do you want to learn');for(const c of C)g.append(el('option',c[1]));
+  if(me){a.value=me.a;g.value=me.g}
+  const k=el('input');k.maxLength=40;k.placeholder='Class or job (optional)';k.setAttribute('aria-label',k.placeholder);k.value=me&&me.c||'';
+  if(me&&me.g&&![...g.options].some(o=>o.value===me.g)){g.append(el('option',me.g));g.value=me.g}
+  f.append(n,k,a,g,Object.assign(el('button','Save profile','wide primary'),{type:'button',onclick:()=>f.onsubmit({preventDefault(){}})}));
+  f.onsubmit=e=>{e.preventDefault();if(!n.value.trim())return;me={n:n.value.trim(),a:a.value,g:g.value,c:k.value.trim()};editing=false;keep('sg-me',JSON.stringify(me));profile();party()};
+  p.append(f);return;
+ }
+ const bar=el('div',null,'bar'),fill=el('i');bar.append(fill);
+ const badges=[got>=1&&'🥉 First step',got>=10&&'🥈 10 lessons',got>=30&&'🥇 30 lessons',st.n>=3&&'🔥 3 day streak'].filter(Boolean);
+ p.append(el('div',me.a,'avatar'),el('h3','Hi, '+me.n+'!'),el('p',(me.c?me.c+' · ':'')+'Goal: '+me.g),el('p',got+' of '+total+' lessons done'),bar,el('p',badges.join('  ')||'Finish a lesson to earn your first badge.'),
+  btn('Edit profile',()=>{editing=true;profile()}),' ',btn('Delete profile',()=>{me=null;editing=false;keep('sg-me',null);logout()}));
+ requestAnimationFrame(()=>requestAnimationFrame(()=>fill.style.width=(100*got/total)+'%'));
+}
+function party(){for(let i=0;i<30;i++){const b=el('span',['🎉','✨','⭐','🟣'][i%4],'bit');b.style.left=Math.random()*95+'vw';b.style.animationDelay=Math.random()*.4+'s';document.body.append(b);setTimeout(()=>b.remove(),2200)}}
+addEventListener('hashchange',render);
+render();profile();
+// pages
+const practice=el('div'),how=el('div');let part=practice;
+for(const n of [...box.children]){if(n.tagName==='H2'&&n.textContent.includes('See how'))part=how;part.append(n)}
+box.append(practice,how);
+const why=$('app').previousElementSibling,warn=why.previousElementSibling;
+why.textContent='Courses';
+let inside=false;try{inside=!!localStorage.getItem('sg-in')&&!!me}catch(e){}
+function enter(){inside=true;keep('sg-in','1');profile();if(location.hash==='#courses')route();else location.hash='courses';party()}
+function logout(){inside=false;keep('sg-in',null);profile();history.replaceState(null,'',location.pathname);route()}
+function joinBox(){$('back').hidden=!me;$('new').hidden=!!me;$('jtitle').textContent=me?'Welcome back':'Sign up and enter the learning lab';if(me)$('cont').textContent='Log in as '+me.a+' '+me.n}
+$('cont').onclick=enter;
+$('other').onclick=()=>{$('back').hidden=true;$('new').hidden=false;$('jtitle').textContent='Sign up (this replaces the saved profile)'};
+$('jgo').onclick=()=>{const n=$('jn').value.trim();
+ if(!n||!$('jt').checked){$('jwarn').textContent='Add a nickname and tick the box.';return}
+ $('jwarn').textContent='';me={n,a:$('ja').value,g:C[0][1],c:$('jc').value.trim()};keep('sg-me',JSON.stringify(me));enter()};
+const words=['Learn to code. 💻','Build your own website. 🌐','Understand how hacks work, and stop them. 🛡️'];let w=0;
+setInterval(()=>{const r=$('rotate');w=(w+1)%words.length;r.textContent=words[w];r.classList.remove('enter');void r.offsetWidth;r.classList.add('enter')},2500);
+const out=el('button','Log out');out.type='button';out.onclick=logout;$('profile').after(out);
+function route(){
+ const h=location.hash.slice(1),course=C.some(c=>c[0]===h),page=!inside?'home':course?'courses':['courses','practice','how','me'].includes(h)?h:'home';
+ const show={landing:page==='home',site:page!=='home',profile:page==='me',streak:page==='me'||page==='courses',app:page==='courses',lab:page==='practice'||page==='how'};
+ for(const k in show)$(k).hidden=!show[k];
+ why.hidden=page!=='courses';warn.hidden=page!=='courses';practice.hidden=page!=='practice';how.hidden=page!=='how';
+ out.hidden=page!=='me';document.querySelector('nav').hidden=!inside;joinBox();
+ document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+page?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ const m=document.querySelector('main');m.classList.remove('enter');void m.offsetWidth;m.classList.add('enter');
+ scrollTo(0,0);
+}
+addEventListener('hashchange',route);route();
+</script>
+</body>
+</html>
